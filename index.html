@@ -591,13 +591,13 @@ function compute() {
     }
   }
 
-  const gravelDepth = Number(els.gravelBase.value || 0);
-  const gravelCoveragePerTruck = gravelDepth === 4 ? 1384 : gravelDepth === 2 ? 2518 : 0;
-  const gravelTruckCount = gravelCoveragePerTruck > 0 ? Math.ceil(totalPadSqft / gravelCoveragePerTruck) : 0;
+  const gravelDepth = Number((document.getElementById('gravelBase') || {}).value || 0);
+  const gravelCoveragePerTruck = gravelDepth === 4 ? 1134 : gravelDepth === 2 ? 2268 : 0;
+  const gravelTruckCount = gravelCoveragePerTruck > 0 ? Math.ceil((mainWidth * mainLength) / gravelCoveragePerTruck) : 0;
   const gravelTruckCost = gravelTruckCount * 1000;
-  const gravelBaseCost = gravelDepth > 0 ? totalPadSqft * 0.15 : 0;
-  const gravelDepthUpcharge = gravelDepth === 2 ? 400 : gravelDepth === 4 ? 675 : 0;
-  const gravelPrice = gravelDepth > 0 ? gravelTruckCost + gravelBaseCost + gravelDepthUpcharge : 0;
+  const gravelBaseCost = gravelDepth > 0 ? (mainWidth * mainLength) * 0.15 : 0;
+  const gravelDepthAddOn = gravelDepth === 4 ? 575 : gravelDepth === 2 ? 375 : 0;
+  const gravelPrice = gravelDepth > 0 ? gravelTruckCost + gravelBaseCost + gravelDepthAddOn : 0;
 
   const wireMeshSelected = (document.getElementById('wireMesh') || {}).value === 'yes';
   const wireMeshRolls = wireMeshSelected ? Math.ceil(totalPadSqft / 750) : 0;
