@@ -164,7 +164,7 @@
     <div class="hero-copy">
       <div class="eyebrow">Authorized Dealer Portal</div>
       <h1>Carport Central × Muscle Concrete Pricing Portal</h1>
-      <p class="sub">Built for authorized dealers to quote projects quickly and consistently. Grid-based pricing uses interpolation between surrounding sizes when a dimension falls between table values. Supports <b>up to 4 separate lean-tos</b>. Grand total rounds <b>up to the next $50</b>.</p>
+      <p class="sub">Built for authorized dealers to quote projects quickly and consistently. Grid-based pricing uses interpolation between surrounding sizes when a dimension falls between table values. Supports <b>up to 4 separate lean-tos</b>. Grand total shows <b>exact numbers</b>.</p>
       <div class="hero-points">
         <span>Dealer-ready quote tool</span>
         <span>Lean-to pricing aligned</span>
@@ -268,7 +268,7 @@
           <tr class="subtotal"><td>Subtotal (before tax & travel)</td><td id="outSubtotal">$0</td></tr>
           <tr class="tax"><td>Tax</td><td id="outTax">$0</td></tr>
           <tr class="travel"><td>Travel</td><td id="outTravel">$0</td></tr>
-          <tr class="grand"><td>Grand Total (rounded up)</td><td id="outGrand">$0</td></tr>
+          <tr class="grand"><td>Grand Total</td><td id="outGrand">$0</td></tr>
         </table>
 
         <div class="summary-block payments">
@@ -326,7 +326,7 @@ const els = Object.fromEntries([...document.querySelectorAll('input,select,texta
 let zipContext = { taxRate: 0, taxState: '', travelCost: 0, travelHours: 0, warehouse: '', miles: 0, ok: false };
 
 function money(n) { return new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:2 }).format(n || 0); }
-function ceilTo(n, step) { return Math.ceil((n || 0) / step) * step; }
+function ceilTo(n, step) { return Number(n) || 0; }
 function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
 function bounds(val, allowed) {
   const arr = allowed.map(Number).sort((a,b)=>a-b);
@@ -404,7 +404,7 @@ function lookupPrice(book, width, length) {
     maxLength
   };
 }
-function roundUpTo50(n){ return Math.ceil(n/50)*50; }
+function roundUpTo50(n){ return Number(n) || 0; }
 const zipCache = {};
 const TRAVEL_PRICING_VERSION = 'Eastern travel v5 — 7-8 $975, 9-10 $1075, 11-12 $1275, 13+ $1500';
 
@@ -652,7 +652,7 @@ function compute() {
 
   const depositRate = subtotal >= 10000 ? 0.10 : 0.06;
   const deposit = subtotal * depositRate;
-  const arrival = roundUpTo50(grand * 0.40);
+  const arrival = roundUpTo50((grand - deposit) * 0.40);
   const finalPay = Math.max(0, grand - deposit - arrival);
 
   document.getElementById('outMain').textContent = money(mainPrice);
